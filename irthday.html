@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, My Love ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:#09090b;color:#f4f4f5;overflow-x:hidden}
+    .font-playfair{font-family:'Playfair Display',serif}
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:#09090b}
+    ::-webkit-scrollbar-thumb{background:#f97316;border-radius:3px}
+
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-15px) rotate(3deg)}}
+    @keyframes pulse-glow{0%,100%{box-shadow:0 0 20px rgba(249,115,22,0.3)}50%{box-shadow:0 0 40px rgba(249,115,22,0.6),0 0 80px rgba(249,115,22,0.2)}}
+    @keyframes flicker{0%,100%{opacity:1;transform:scaleY(1) scaleX(1)}25%{opacity:.8;transform:scaleY(1.1) scaleX(.9)}50%{opacity:1;transform:scaleY(.95) scaleX(1.05)}75%{opacity:.85;transform:scaleY(1.05) scaleX(.95)}}
+    @keyframes sparkle{0%,100%{opacity:0;transform:scale(0) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(180deg)}}
+    @keyframes float-up{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-200px) scale(.5)}}
+    @keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.15)}28%{transform:scale(1)}42%{transform:scale(1.1)}56%{transform:scale(1)}}
+    @keyframes confetti-fall{0%{transform:translateY(-100vh) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+    @keyframes glow-text{0%,100%{text-shadow:0 0 10px rgba(249,115,22,.3)}50%{text-shadow:0 0 30px rgba(249,115,22,.6),0 0 60px rgba(249,115,22,.2)}}
+    @keyframes rise{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+    @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+    @keyframes envelope-open{0%{transform:rotateX(0deg)}100%{transform:rotateX(180deg)}}
+    @keyframes gift-shake{0%,100%{transform:rotate(0deg)}10%{transform:rotate(-3deg)}20%{transform:rotate(3deg)}30%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}50%{transform:rotate(0deg)}}
+    @keyframes gift-burst{0%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.8}100%{transform:scale(0);opacity:0}}
+    @keyframes count-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes balloon-float{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-20px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
+    @keyframes wish-float{0%{opacity:0;transform:translateY(20px) scale(.8)}20%{opacity:1;transform:translateY(0) scale(1)}80%{opacity:1;transform:translateY(-30px) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(.6)}}
+    @keyframes slide-up-reveal{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+    @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+    @keyframes orbit{0%{transform:rotate(0deg) translateX(120px) rotate(0deg)}100%{transform:rotate(360deg) translateX(120px) rotate(-360deg)}}
+
+    .animate-fadein{animation:fadeInUp .8s ease-out forwards;opacity:0}
+    .delay-1{animation-delay:.2s}.delay-2{animation-delay:.4s}.delay-3{animation-delay:.6s}.delay-4{animation-delay:.8s}
+    .candle-flame{animation:flicker .3s ease-in-out infinite;transform-origin:bottom center}
+    .candle-flame.blown{animation:none;opacity:0;transition:opacity .5s ease}
+    .confetti-piece{position:fixed;width:10px;height:10px;top:-10px;z-index:100;animation:confetti-fall linear forwards;pointer-events:none}
+    .sparkle-dot{position:absolute;width:6px;height:6px;background:#f97316;border-radius:50%;animation:sparkle 2s ease-in-out infinite;pointer-events:none}
+    .heart-float{position:fixed;pointer-events:none;z-index:100;animation:float-up 3s ease-out forwards;font-size:24px}
+    .wish-card{transition:all .5s ease}
+    .wish-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 25px 50px -12px rgba(249,115,22,.15)}
+    .gradient-text{background:linear-gradient(to bottom,#f4f4f5,#a1a1aa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .orange-gradient-text{background:linear-gradient(135deg,#f97316,#fb923c,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .letter-paper{background:linear-gradient(180deg,#1c1917 0%,#18181b 100%);border:1px solid rgba(249,115,22,.15);position:relative}
+    .letter-paper::before{content:'';position:absolute;left:48px;top:0;bottom:0;width:1px;background:rgba(249,115,22,.1)}
+    .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:rgba(24,24,27,.95);border:1px solid rgba(249,115,22,.3);backdrop-filter:blur(12px);padding:12px 24px;border-radius:12px;z-index:200;transition:transform .5s ease,opacity .5s ease;opacity:0}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+    .star{position:absolute;background:#fbbf24;border-radius:50%;animation:twinkle ease-in-out infinite}
+    .shimmer-border{background:linear-gradient(90deg,transparent,rgba(249,115,22,.3),transparent);background-size:200% 100%;animation:shimmer 3s linear infinite}
+    .balloon{animation:balloon-float 4s ease-in-out infinite}
+    .wish-bubble{animation:wish-float 4s ease-out forwards;position:absolute;pointer-events:none}
+    .gift-box{cursor:pointer;transition:transform .3s}.gift-box:hover{transform:scale(1.05)}
+    .gift-box.shaking{animation:gift-shake .5s ease-in-out}
+    .orbit-item{animation:orbit linear infinite}
+    .stat-number{font-variant-numeric:tabular-nums}
+
+    /* Envelope */
+    .envelope-wrapper{perspective:800px}
+    .envelope-flap{transform-origin:top center;transition:transform .8s ease;backface-visibility:hidden}
+    .envelope-flap.open{transform:rotateX(180deg)}
+    .envelope-content{max-height:0;overflow:hidden;transition:max-height 1s ease .4s,opacity .6s ease .6s;opacity:0}
+    .envelope-content.revealed{max-height:500px;opacity:1}
+  </style>
+</head>
+<body>
+
+<div id="confetti-container"></div>
+
+<div id="toast" class="toast">
+  <p class="text-sm text-zinc-300 flex items-center gap-2">
+    <span class="iconify text-orange-500" data-icon="lucide:heart" data-width="16"></span>
+    <span id="toast-text">Made with love, just for you 💛</span>
+  </p>
+</div>
+
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 h-16" style="background:rgba(9,9,11,.8);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05);">
+  <div class="flex items-center gap-2">
+    <span class="iconify text-orange-500" data-icon="lucide:heart" data-width="18" style="animation:heartbeat 1.5s infinite;"></span>
+    <span class="text-sm font-medium tracking-tight">For You</span>
+  </div>
+  <div class="hidden md:flex items-center gap-5">
+    <a href="#wishes" class="text-xs font-medium uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">Wishes</a>
+    <a href="#letter" class="text-xs font-medium uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">Letter</a>
+    <a href="#gift" class="text-xs font-medium uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">Gift</a>
+    <a href="#cake" class="text-xs font-medium uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">Cake</a>
+    <a href="#universe" class="text-xs font-medium uppercase tracking-wider text-zinc-400 hover:text-zinc-100 transition-colors">Universe</a>
+  </div>
+  <button onclick="launchConfetti()" class="text-xs font-semibold bg-orange-500 text-white px-4 py-2 rounded-full hover:bg-orange-400 transition-colors" style="box-shadow:0 10px 15px -3px rgba(124,45,18,.3);">
+    Celebrate 🎉
+  </button>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 50% 30%,rgba(249,115,22,.08) 0%,transparent 60%)"></div>
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 30% 70%,rgba(239,68,68,.05) 0%,transparent 50%)"></div>
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 70% 60%,rgba(251,146,60,.04) 0%,transparent 50%)"></div>
+
+  <!-- Stars background -->
+  <div class="star" style="width:2px;height:2px;top:12%;left:8%;animation-duration:3s;"></div>
+  <div class="star" style="width:3px;height:3px;top:25%;left:85%;animation-duration:2.5s;animation-delay:.5s;"></div>
+  <div class="star" style="width:2px;height:2px;top:45%;left:92%;animation-duration:4s;animation-delay:1s;"></div>
+  <div class="star" style="width:2px;height:2px;top:70%;left:5%;animation-duration:3.5s;animation-delay:.3s;"></div>
+  <div class="star" style="width:3px;height:3px;top:85%;left:78%;animation-duration:2.8s;animation-delay:.7s;"></div>
+  <div class="star" style="width:2px;height:2px;top:15%;left:55%;animation-duration:3.2s;animation-delay:1.2s;"></div>
+  <div class="star" style="width:2px;height:2px;top:60%;left:35%;animation-duration:2.6s;animation-delay:.9s;"></div>
+  <div class="star" style="width:3px;height:3px;top:35%;left:20%;animation-duration:3.8s;animation-delay:1.5s;"></div>
+
+  <div class="sparkle-dot" style="top:20%;left:15%;animation-delay:0s;"></div>
+  <div class="sparkle-dot" style="top:30%;right:20%;animation-delay:.5s;background:#fb923c;"></div>
+  <div class="sparkle-dot" style="bottom:30%;left:25%;animation-delay:1s;"></div>
+  <div class="sparkle-dot" style="top:60%;right:15%;animation-delay:1.5s;background:#fbbf24;"></div>
+  <div class="sparkle-dot" style="top:15%;right:40%;animation-delay:.8s;width:4px;height:4px;"></div>
+  <div class="sparkle-dot" style="bottom:20%;left:40%;animation-delay:1.2s;width:8px;height:8px;background:#ef4444;"></div>
+
+  <div class="absolute text-orange-500/5 text-6xl" style="top:10%;left:10%;animation:float 6s ease-in-out infinite;">♥</div>
+  <div class="absolute text-orange-500/5 text-4xl" style="top:25%;right:15%;animation:float 5s ease-in-out infinite 1s;">♥</div>
+  <div class="absolute text-orange-500/5 text-8xl" style="bottom:20%;right:10%;animation:float 7s ease-in-out infinite .5s;">♥</div>
+  <div class="absolute text-orange-500/5 text-5xl" style="bottom:30%;left:20%;animation:float 4s ease-in-out infinite 2s;">♥</div>
+
+  <!-- Floating balloons -->
+  <div class="absolute top-16 left-[8%] balloon text-4xl" style="animation-delay:0s;">🎈</div>
+  <div class="absolute top-24 right-[12%] balloon text-3xl" style="animation-delay:1s;">🎈</div>
+  <div class="absolute top-20 left-[45%] balloon text-2xl hidden md:block" style="animation-delay:2s;">🎈</div>
+
+  <div class="relative z-10 text-center px-6 max-w-3xl">
+    <div class="animate-fadein">
+      <p class="text-xs font-semibold uppercase tracking-widest text-orange-400 mb-6">✦ A Special Day ✦</p>
+    </div>
+    <h1 class="animate-fadein delay-1 font-playfair text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight mb-6">
+      <span class="gradient-text">Happy</span><br>
+      <span class="orange-gradient-text" style="animation:glow-text 3s ease-in-out infinite;">Birthday</span>
+    </h1>
+    <p class="animate-fadein delay-2 text-zinc-400 text-base md:text-lg max-w-md mx-auto mb-4 leading-relaxed">
+      To the one who makes every day brighter just by being in it
+    </p>
+    <div class="animate-fadein delay-3 mt-8">
+      <p class="font-playfair italic text-orange-400/80 text-lg md:text-xl">— You are my favorite person —</p>
+    </div>
+    <div class="animate-fadein delay-4 mt-12 flex items-center justify-center gap-2 text-zinc-600" style="animation:float 3s ease-in-out infinite;">
+      <span class="iconify" data-icon="lucide:chevrons-down" data-width="20"></span>
+      <span class="text-xs uppercase tracking-widest">Scroll down</span>
+      <span class="iconify" data-icon="lucide:chevrons-down" data-width="20"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LOVE STATS ==================== -->
+<section class="py-24 px-6 relative" style="background:linear-gradient(180deg,rgba(249,115,22,.03) 0%,transparent 100%);">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-16 animate-on-scroll">
+      <p class="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-4">✦ By The Numbers ✦</p>
+      <h2 class="font-playfair text-3xl md:text-5xl font-semibold tracking-tight gradient-text">Our Love In Stats</h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="animate-on-scroll text-center p-6 rounded-2xl border border-white/5" style="background:rgba(24,24,27,.4);">
+        <p class="stat-number text-3xl md:text-4xl font-bold text-orange-400 mb-2" data-target="365">0</p>
+        <p class="text-xs text-zinc-500 uppercase tracking-wider">Days of Love</p>
+      </div>
+      <div class="animate-on-scroll text-center p-6 rounded-2xl border border-white/5" style="background:rgba(24,24,27,.4);">
+        <p class="stat-number text-3xl md:text-4xl font-bold text-orange-400 mb-2" data-target="1000">0</p>
+        <p class="text-xs text-zinc-500 uppercase tracking-wider">Smiles Shared</p>
+      </div>
+      <div class="animate-on-scroll text-center p-6 rounded-2xl border border-white/5" style="background:rgba(24,24,27,.4);">
+        <p class="stat-number text-3xl md:text-4xl font-bold text-orange-400 mb-2">∞</p>
+        <p class="text-xs text-zinc-500 uppercase tracking-wider">Hugs I Owe You</p>
+      </div>
+      <div class="animate-on-scroll text-center p-6 rounded-2xl border border-orange-500/20" style="background:rgba(249,115,22,.05);">
+        <p class="stat-number text-3xl md:text-4xl font-bold text-orange-400 mb-2" data-target="1">0</p>
+        <p class="text-xs text-zinc-500 uppercase tracking-wider">Soulmate Found</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WISHES ==================== -->
+<section id="wishes" class="py-24 px-6 relative">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-24" style="background:linear-gradient(to bottom,transparent,rgba(249,115,22,.3))"></div>
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-16 animate-on-scroll">
+      <p class="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-4">✦ My Wishes For You ✦</p>
+      <h2 class="font-playfair text-3xl md:text-5xl font-semibold tracking-tight gradient-text">Everything You Deserve</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="wish-card animate-on-scroll rounded-2xl p-8 border border-white/5" style="background:rgba(24,24,27,.5);backdrop-filter:blur(4px);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(249,115,22,.1);"><span class="iconify text-orange-500" data-icon="lucide:sun" data-width="24"></span></div>
+        <h3 class="text-lg font-medium tracking-tight mb-3">Endless Happiness</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">May your heart always be full of joy and your days be painted with the warmest colors of happiness.</p>
+      </div>
+      <div class="wish-card animate-on-scroll rounded-2xl p-8 border border-white/5" style="background:rgba(24,24,27,.5);backdrop-filter:blur(4px);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(249,115,22,.1);"><span class="iconify text-orange-500" data-icon="lucide:sparkles" data-width="24"></span></div>
+        <h3 class="text-lg font-medium tracking-tight mb-3">Dreams Come True</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Every dream you hold close to your heart deserves to bloom into reality. I believe in you, always.</p>
+      </div>
+      <div class="wish-card animate-on-scroll rounded-2xl p-8 border border-white/5" style="background:rgba(24,24,27,.5);backdrop-filter:blur(4px);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(249,115,22,.1);"><span class="iconify text-orange-500" data-icon="lucide:shield-check" data-width="24"></span></div>
+        <h3 class="text-lg font-medium tracking-tight mb-3">Peace & Strength</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">May you find peace in quiet moments and the strength to conquer every storm that comes your way.</p>
+      </div>
+      <div class="wish-card animate-on-scroll rounded-2xl p-8 border border-white/5" style="background:rgba(24,24,27,.5);backdrop-filter:blur(4px);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(249,115,22,.1);"><span class="iconify text-orange-500" data-icon="lucide:heart-handshake" data-width="24"></span></div>
+        <h3 class="text-lg font-medium tracking-tight mb-3">Love That Grows</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">May you always be surrounded by love — the kind that's patient, kind, and grows deeper with time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== REASONS ==================== -->
+<section class="py-24 px-6 relative" style="background:linear-gradient(180deg,rgba(249,115,22,.02) 0%,transparent 50%);">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-16 animate-on-scroll">
+      <p class="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-4">✦ Why You're Special ✦</p>
+      <h2 class="font-playfair text-3xl md:text-5xl font-semibold tracking-tight gradient-text">Reasons I Love You</h2>
+    </div>
+    <div class="space-y-4">
+      <div class="animate-on-scroll flex items-start gap-4 p-5 rounded-xl border border-white/5 hover:border-orange-500/20 transition-all duration-500" style="background:rgba(24,24,27,.3);">
+        <span class="flex-shrink-0 w-8 h-8 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-400 text-sm font-semibold mt-0.5">1</span>
+        <p class="text-zinc-300 text-sm leading-relaxed">Your smile — it's the first thing I think about when I wake up and the last thing before I sleep.</p>
+      </div>
+      <div class="animate-on-scroll flex items-start gap-4 p-5 rounded-xl border border-white/5 hover:border-orange-500/20 transition-all duration-500" style="background:rgba(24,24,27,.3);">
+        <span class="flex-shrink-0 w-8 h-8 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-400 text-sm font-semibold mt-0.5">2</span>
+        <p class="text-zinc-300 text-sm leading-relaxed">Your kindness — the way you care about everyone around you, even when no one's watching.</p>
+      </div>
+      <div class="animate-on-scroll flex items-start gap-4 p-5 rounded-xl border border-white/5 hover:border-orange-500/20 transition-all duration-500" style="background:rgba(24,24,27,.3);">
+        <span class="flex-shrink-0 w-8 h-8 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-400 text-sm font-semibold mt-0.5">3</span>
+        <p class="text-zinc-300 text-sm leading-relaxed">Your laugh — that genuine, uncontrollable laugh that makes the whole world feel lighter.</p>
+      </div>
+      <div class="animate-on-scroll flex items-start gap-4 p-5 rounded-xl border border-white/5 hover:border-orange-500/20 transition-all duration-500" style="background:rgba(24,24,27,.3);">
+        <span class="flex-shrink-0 w-8 h-8 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-400 text-sm font-semibold mt-0.5">4</span>
+        <p class="text-zinc-300 text-sm leading-relaxed">Your strength — how you face challenges with grace and never lose that beautiful spirit of yours.</p>
+      </div>
+      <div class="animate-on-scroll flex items-start gap-4 p-5 rounded-xl border border-white/5 hover:border-orange-500/20 transition-all duration-500" style="background:rgba(24,24,27,.3);">
+        <span class="flex-shrink-0 w-8 h-8 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-400 text-sm font-semibold mt-0.5">5</span>
+        <p class="text-zinc-300 text-sm leading-relaxed">Just being you — you don't have to try to be special. You already are, in every possible way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== QUOTE SECTION ==================== -->
+<section class="py-24 px-6 relative overflow-hidden">
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 50% 50%,rgba(249,115,22,.04) 0%,transparent 60%)"></div>
+  <div class="max-w-3xl mx-auto relative z-10 text-center">
+    <div class="animate-on-scroll">
+      <span class="iconify text-orange-500/30 mx-auto mb-6" data-icon="lucide:quote" data-width="48"></span>
+      <blockquote class="font-playfair text-2xl md:text-4xl italic leading-relaxed gradient-text mb-6">
+        "I have found the one whom my soul loves."
+      </blockquote>
+      <p class="text-zinc-600 text-sm">— Song of Solomon 3:4</p>
+      <div class="mt-8 flex items-center justify-center gap-3">
+        <div class="h-px w-12 bg-orange-500/20"></div>
+        <span class="text-orange-500/40 text-xs">This reminds me of us</span>
+        <div class="h-px w-12 bg-orange-500/20"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LETTER ==================== -->
+<section id="letter" class="py-24 px-6 relative">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-16 animate-on-scroll">
+      <p class="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-4">✦ From My Heart ✦</p>
+      <h2 class="font-playfair text-3xl md:text-5xl font-semibold tracking-tight gradient-text">A Letter For You</h2>
+    </div>
+    <div class="letter-paper rounded-2xl p-8 md:p-12 animate-on-scroll">
+      <p class="font-playfair text-orange-400 text-lg mb-6">My Dearest,</p>
+      <div class="space-y-4 text-zinc-300 text-sm leading-relaxed pl-0 md:pl-12">
+        <p>On this beautiful day that the world was blessed with you, I want you to know just how much you mean to me. Words could never fully capture it, but I'll try anyway — because you deserve every word.</p>
+        <p>You came into my life like a warm light on the coldest night. Before you, I didn't know that someone could make my heart feel so full, so safe, so <em class="text-orange-400 font-playfair">alive</em>.</p>
+        <p>I love the way you see the world — with wonder, with kindness, with that beautiful stubborn hope that refuses to fade. I love how you make ordinary moments feel like magic. A simple conversation with you becomes my favorite part of the day.</p>
+        <p>On your birthday, I don't just want to wish you happiness. I want to <em class="text-orange-400 font-playfair">be</em> your happiness. I want to be the reason you smile today, tomorrow, and every day after that.</p>
+        <p>You deserve the universe, and I plan on spending my life trying to give you at least a piece of it.</p>
+        <p class="font-playfair text-orange-400 text-base pt-4">Forever & always yours,<br><span class="text-zinc-100 font-semibold">With all my love ❤️</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ENVELOPE / GIFT SECTION ==================== -->
+<section id="gift" class="py-24 px-6 relative overflow-hidden">
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 50% 50%,rgba(249,115,22,.05) 0%,transparent 50%)"></div>
+  <div class="max-w-lg mx-auto relative z-10 text-center">
+    <div class="mb-12 animate-on-scroll">
+      <p class="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-4">✦ Something Special ✦</p>
+      <h2 class="font-playfair text-3xl md:text-4xl font-semibold tracking-tight gradient-text">Open Your Gift</h2>
+    </div>
+
+    <!-- Envelope -->
+    <div class="animate-on-scroll envelope-wrapper mx-auto" style="max-width:360px;">
+      <div class="relative cursor-pointer" id="envelope" onclick="openEnvelope()">
+        <!-- Envelope body -->
+        <div class="rounded-2xl p-6 pb-8 border border-orange-500/20 relative" style="background:linear-gradient(135deg,#1c1917,#27272a);">
+          <!-- Flap -->
+          <div class="envelope-flap absolute -top-0 left-0 right-0 h-24 rounded-t-2xl overflow-hidden" style="background:linear-gradient(135deg,#292524,#1c1917);border:1px solid rgba(249,115,22,.15);border-bottom:none;clip-path:polygon(0 0,50% 100%,100% 0);z-index:2;" id="envelope-flap">
+            <div class="w-full h-full" style="background:linear-gradient(135deg,rgba(249,115,22,.1),transparent);"></div>
+          </div>
+          <!-- Heart seal -->
+          <div class="relative z-10 w-12 h-12 rounded-full mx-auto -mt-4 flex items-center justify-center text-xl" style="background:rgba(249,115,22,.15);border:2px solid rgba(249,115,22,.3);" id="seal">
+            💌
+          </div>
+          <!-- Content hidden initially -->
+          <div class="envelope-content mt-4" id="envelope-content">
+            <div class="p-4 rounded-xl" style="background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.1);">
+              <p class="font-playfair text-orange-400 text-lg mb-3">A Gift Inside:</p>
+              <p class="text-zinc-300 text-sm leading-relaxed mb-4">I promise to love you more with each passing day. To be your shelter in the rain, your warmth in the cold, and your partner in every adventure life has to offer.</p>
+              <p class="text-zinc-300 text-sm leading-relaxed mb-4">This year, I gift you:</p>
+              <ul class="text-left text-sm text-zinc-400 space-y-2 pl-4">
+                <li class="flex items-start gap-2"><span class="text-orange-400">✦</span> Unlimited bear hugs</li>
+                <li class="flex items-start gap-2"><span class="text-orange-400">✦</span> Late-night conversation sessions</li>
+                <li class="flex items-start gap-2"><span class="text-orange-400">✦</span> My unconditional support</li>
+                <li class="flex items-start gap-2"><span class="text-orange-400">✦</span> Forever & always, me</li>
+              </ul>
+              <p class="font-playfair italic text-orange-400/60 text-xs mt-4">— The best gift is yet to come —</p>
+            </div>
+          </div>
+          <!-- Placeholder text when closed -->
+          <p class="text-zinc-600 text-sm mt-2" id="envelope-placeholder">Click to open...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TYPE YOUR WISH ==================== -->
+<section class="py-24 px-6 relative">
+  <div class="max-w-lg mx-auto text-center">
+    <div class="mb-12 animate-on-scroll">
+      <p class="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-4">✦ Interactive ✦</p>
+      <h2 class="font-playfair text-3xl md:text-4xl font-semibold tracking-tight gradient-text">Make a Wish</h2>
+      <p class="text-zinc-500 text-sm mt-3">Type your birthday wish and watch it float into the sky ✨</p>
+    </div>
+    <div class="animate-on-scroll">
+      <div class="relative">
+        <input type="text" id="wish-input" placeholder="I wish for..." maxlength="80" class="w-full bg-zinc-900/80 border border-white/10 rounded-xl px-5 py-4 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-orange-500/40 transition-colors" onkeypress="if(event.key==='Enter')sendWish()">
+        <button onclick="sendWish()" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg bg-orange-500 flex items-center justify-center hover:bg-orange-400 transition-colors">
+          <span class="iconify text-white" data-icon="lucide:send" data-width="16"></span>
+        </button>
+      </div>
+      <div id="wish-area" class="relative h-48 mt-4 overflow-hidden rounded-xl border border-white/5" style="background:rgba(24,24,27,.3);"></div>
+      <div id="wish-count" class="mt-3 text-zinc-600 text-xs hidden"><span id="wish-num">0</span> wishes sent to the stars ✨</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CAKE ==================== -->
+<section id="cake" class="py-24 px-6 relative overflow-hidden">
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 50% 80%,rgba(249,115,22,.06) 0%,transparent 50%)"></div>
+  <div class="max-w-md mx-auto relative z-10 text-center">
+    <div class="mb-12 animate-on-scroll">
+      <p class="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-4">✦ Make a Wish ✦</p>
+      <h2 class="font-playfair text-3xl md:text-4xl font-semibold tracking-tight gradient-text">Blow Out the Candle</h2>
+    </div>
+    <div class="animate-on-scroll relative">
+      <div class="relative inline-block cursor-pointer" id="cake-container" onclick="blowCandle()">
+        <div class="relative mx-auto w-8 h-20 mb-0" id="candle-area">
+          <div class="candle-flame absolute -top-6 left-1/2 -translate-x-1/2" id="flame">
+            <div class="w-5 h-8 rounded-full" style="background:radial-gradient(ellipse at 50% 90%,#fbbf24 0%,#f97316 40%,#ef4444 70%,transparent 100%);filter:blur(1px);"></div>
+            <div class="absolute top-1 left-1/2 -translate-x-1/2 w-2 h-3 rounded-full bg-yellow-200" style="filter:blur(2px);"></div>
+            <div class="absolute -inset-4 rounded-full" style="background:radial-gradient(circle,rgba(251,191,36,.15) 0%,transparent 70%)"></div>
+          </div>
+          <div class="w-full h-full rounded-t-sm" style="background:linear-gradient(180deg,#f4f4f5,#e4e4e7);"></div>
+          <div class="absolute top-3 left-0 right-0 h-2" style="background:linear-gradient(90deg,#f97316,#ef4444,#f97316,#ef4444);"></div>
+        </div>
+        <div class="relative">
+          <div class="mx-auto w-48 h-10 rounded-t-lg" style="background:linear-gradient(180deg,#f97316,#ea580c);"></div>
+          <div class="mx-auto w-56 h-12" style="background:linear-gradient(180deg,#7c2d12,#451a03);border-left:3px solid rgba(249,115,22,.3);border-right:3px solid rgba(249,115,22,.3);"></div>
+          <div class="mx-auto w-64 h-14 rounded-b-2xl" style="background:linear-gradient(180deg,#451a03,#1c1917);border-left:3px solid rgba(249,115,22,.2);border-right:3px solid rgba(249,115,22,.2);"></div>
+          <div class="absolute -bottom-1 left-6 w-3 h-5 rounded-b-full bg-orange-500/60"></div>
+          <div class="absolute -bottom-2 left-16 w-2 h-6 rounded-b-full bg-orange-500/40"></div>
+          <div class="absolute -bottom-1 right-10 w-3 h-4 rounded-b-full bg-orange-500/50"></div>
+          <div class="absolute -bottom-2 right-20 w-2 h-7 rounded-b-full bg-orange-500/30"></div>
+          <div class="mx-auto w-72 h-3 rounded-full mt-1" style="background:linear-gradient(180deg,#3f3f46,#27272a);"></div>
+        </div>
+      </div>
+      <p class="text-zinc-500 text-sm mt-8 animate-on-scroll" id="cake-instruction">
+        <span class="iconify inline-block align-middle mr-1" data-icon="lucide:mouse-pointer-click" data-width="14"></span>
+        Tap the cake to blow the candle
+      </p>
+      <div id="wish-revealed" class="hidden mt-8">
+        <div class="rounded-2xl p-8 border border-orange-500/20" style="background:rgba(249,115,22,.05);backdrop-filter:blur(12px);animation:fadeInUp .8s ease-out;">
+          <p class="text-3xl mb-4">🎂✨</p>
+          <p class="font-playfair text-xl text-orange-400 mb-3">Your wish will come true!</p>
+          <p class="text-zinc-400 text-sm">Because someone as wonderful as you deserves every beautiful thing this world has to offer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== YOU ARE MY UNIVERSE ==================== -->
+<section id="universe" class="py-32 px-6 relative overflow-hidden">
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 50% 50%,rgba(249,115,22,.06) 0%,transparent 50%)"></div>
+  <!-- Tiny stars -->
+  <div class="star" style="width:2px;height:2px;top:10%;left:20%;animation-duration:2s;"></div>
+  <div class="star" style="width:2px;height:2px;top:15%;left:70%;animation-duration:3s;animation-delay:.5s;"></div>
+  <div class="star" style="width:3px;height:3px;top:25%;left:40%;animation-duration:2.5s;animation-delay:1s;"></div>
+  <div class="star" style="width:2px;height:2px;top:80%;left:15%;animation-duration:4s;animation-delay:.3s;"></div>
+  <div class="star" style="width:2px;height:2px;top:75%;left:80%;animation-duration:2.8s;animation-delay:.7s;"></div>
+  <div class="star" style="width:3px;height:3px;top:90%;left:50%;animation-duration:3.5s;animation-delay:1.2s;"></div>
+  <div class="star" style="width:2px;height:2px;top:50%;left:10%;animation-duration:2.2s;animation-delay:.9s;"></div>
+  <div class="star" style="width:2px;height:2px;top:40%;left:90%;animation-duration:3.1s;animation-delay:1.5s;"></div>
+  <div class="star" style="width:2px;height:2px;top:65%;left:30%;animation-duration:2.7s;animation-delay:.4s;"></div>
+  <div class="star" style="width:3px;height:3px;top:30%;left:60%;animation-duration:3.3s;animation-delay:1.1s;"></div>
+
+  <div class="max-w-3xl mx-auto relative z-10 text-center">
+    <div class="animate-on-scroll">
+      <!-- Orbiting elements around a central heart -->
+      <div class="relative inline-flex items-center justify-center mb-12" style="width:280px;height:280px;">
+        <!-- Center -->
+        <div class="absolute text-5xl" style="animation:heartbeat 2s infinite;">❤️</div>
+        <!-- Orbit 1 -->
+        <div class="orbit-item absolute" style="animation-duration:8s;">
+          <span class="text-2xl">🌟</span>
+        </div>
+        <!-- Orbit 2 -->
+        <div class="orbit-item absolute" style="animation-duration:12s;animation-delay:-4s;">
+          <span class="text-xl">🌙</span>
+        </div>
+        <!-- Orbit 3 -->
+        <div class="orbit-item absolute" style="animation-duration:10s;animation-delay:-2s;">
+          <span class="text-2xl">✨</span>
+        </div>
+        <!-- Orbit 4 -->
+        <div class="orbit-item absolute" style="animation-duration:15s;animation-delay:-6s;">
+          <span class="text-lg">💫</span>
+        </div>
+        <!-- Orbit 5 -->
+        <div class="orbit-item absolute" style="animation-duration:9s;animation-delay:-3s;">
+          <span class="text-xl">⭐</span>
+        </div>
+      </div>
+
+      <p class="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-6">✦ You Are My Universe ✦</p>
+      <h2 class="font-playfair text-3xl md:text-5xl font-bold tracking-tight mb-6">
+        <span class="orange-gradient-text" style="animation:glow-text 3s ease-in-out infinite;">In a universe of billions,</span><br>
+        <span class="gradient-text">I found you.</span>
+      </h2>
+      <p class="text-zinc-400 text-sm md:text-base leading-relaxed max-w-lg mx-auto mb-8">
+        Out of all the stars, all the planets, all the infinite possibilities — the universe conspired to put you right here, in my life. And I will never stop being grateful for that.
+      </p>
+      <div class="flex items-center justify-center gap-6 text-zinc-600">
+        <div class="text-center">
+          <p class="text-2xl mb-1">🌍</p>
+          <p class="text-xs">8 Billion People</p>
+        </div>
+        <div class="h-8 w-px bg-white/10"></div>
+        <div class="text-center">
+          <p class="text-2xl mb-1">🎯</p>
+          <p class="text-xs">1 Right Person</p>
+        </div>
+        <div class="h-8 w-px bg-white/10"></div>
+        <div class="text-center">
+          <p class="text-2xl mb-1">💯</p>
+          <p class="text-xs">That's You</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BUCKET LIST ==================== -->
+<section class="py-24 px-6 relative">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-16 animate-on-scroll">
+      <p class="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-4">✦ Our Adventures ✦</p>
+      <h2 class="font-playfair text-3xl md:text-5xl font-semibold tracking-tight gradient-text">Birthday Bucket List</h2>
+      <p class="text-zinc-500 text-sm mt-3">Things I want to do with you this year</p>
+    </div>
+    <div class="space-y-3" id="bucket-list">
+      <div class="animate-on-scroll bucket-item flex items-center gap-4 p-4 rounded-xl border border-white/5 hover:border-orange-500/20 transition-all duration-300 cursor-pointer group" style="background:rgba(24,24,27,.3);" onclick="toggleBucket(this)">
+        <div class="w-6 h-6 rounded-md border-2 border-orange-500/30 flex items-center justify-center flex-shrink-0 group-hover:border-orange-500/60 transition-colors bucket-check">
+        </div>
+        <p class="text-sm text-zinc-300 group-hover:text-zinc-100 transition-colors">Watch the sunset together from somewhere new 🌅</p>
+      </div>
+      <div class="animate-on-scroll bucket-item flex items-center gap-4 p-4 rounded-xl border border-white/5 hover:border-orange-500/20 transition-all duration-300 cursor-pointer group" style="background:rgba(24,24,27,.3);" onclick="toggleBucket(this)">
+        <div class="w-6 h-6 rounded-md border-2 border-orange-500/30 flex items-center justify-center flex-shrink-0 group-hover:border-orange-500/60 transition-colors bucket-check">
+        </div>
+        <p class="text-sm text-zinc-300 group-hover:text-zinc-100 transition-colors">Cook your favorite meal together 🍝</p>
+      </div>
+      <div class="animate-on-scroll bucket-item flex items-center gap-4 p-4 rounded-xl border border-white/5 hover:border-orange-500/20 transition-all duration-300 cursor-pointer group" style="background:rgba(24,24,27,.3);" onclick="toggleBucket(this)">
+        <div class="w-6 h-6 rounded-md border-2 border-orange-500/30 flex items-center justify-center flex-shrink-0 group-hover:border-orange-500/60 transition-colors bucket-check">
+        </div>
+        <p class="text-sm text-zinc-300 group-hover:text-zinc-100 transition-colors">Go on a spontaneous road trip 🚗</p>
+      </div>
+      <div class="animate-on-scroll bucket-item flex items-center gap-4 p-4 rounded-xl border border-white/5 hover:border-orange-500/20 transition-all duration-300 cursor-pointer group" style="background:rgba(24,24,27,.3);" onclick="toggleBucket(this)">
+        <div class="w-6 h-6 rounded-md border-2 border-orange-500/30 flex items-center justify-center flex-shrink-0 group-hover:border-orange-500/60 transition-colors bucket-check">
+        </div>
+        <p class="text-sm text-zinc-300 group-hover:text-zinc-100 transition-colors">Dance in the rain like nobody's watching 💃</p>
+      </div>
+      <div class="animate-on-scroll bucket-item flex items-center gap-4 p-4 rounded-xl border border-white/5 hover:border-orange-500/20 transition-all duration-300 cursor-pointer group" style="background:rgba(24,24,27,.3);" onclick="toggleBucket(this)">
+        <div class="w-6 h-6 rounded-md border-2 border-orange-500/30 flex items-center justify-center flex-shrink-0 group-hover:border-orange-500/60 transition-colors bucket-check">
+        </div>
+        <p class="text-sm text-zinc-300 group-hover:text-zinc-100 transition-colors">Stargaze and name a star after you ⭐</p>
+      </div>
+      <div class="animate-on-scroll bucket-item flex items-center gap-4 p-4 rounded-xl border border-white/5 hover:border-orange-500/20 transition-all duration-300 cursor-pointer group" style="background:rgba(24,24,27,.3);" onclick="toggleBucket(this)">
+        <div class="w-6 h-6 rounded-md border-2 border-orange-500/30 flex items-center justify-center flex-shrink-0 group-hover:border-orange-500/60 transition-colors bucket-check">
+        </div>
+        <p class="text-sm text-zinc-300 group-hover:text-zinc-100 transition-colors">Write letters to each other and open them next year 💌</p>
+      </div>
+    </div>
+    <div class="text-center mt-6 animate-on-scroll">
+      <p class="text-zinc-600 text-xs" id="bucket-progress">0 of 6 completed</p>
+      <div class="w-48 h-1.5 rounded-full mx-auto mt-2 overflow-hidden" style="background:rgba(255,255,255,.05);">
+        <div class="h-full rounded-full bg-orange-500 transition-all duration-500" style="width:0%;" id="bucket-bar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROMISES ==================== -->
+<section class="py-24 px-6 relative">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-16 animate-on-scroll">
+      <p class="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-4">✦ My Promises ✦</p>
+      <h2 class="font-playfair text-3xl md:text-5xl font-semibold tracking-tight gradient-text">For This Year & Forever</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="animate-on-scroll text-center p-8 rounded-2xl border border-white/5" style="background:rgba(24,24,27,.4);">
+        <div class="text-3xl mb-4">🌻</div>
+        <h3 class="font-medium mb-2 tracking-tight">More Adventures</h3>
+        <p class="text-xs text-zinc-500 leading-relaxed">I promise to create more beautiful memories with you, explore new places, and try new things together.</p>
+      </div>
+      <div class="animate-on-scroll text-center p-8 rounded-2xl border border-orange-500/20" style="background:rgba(249,115,22,.05);backdrop-filter:blur(12px);">
+        <div class="text-3xl mb-4">🤗</div>
+        <h3 class="font-medium mb-2 tracking-tight">Always Be There</h3>
+        <p class="text-xs text-zinc-500 leading-relaxed">In your brightest moments and your darkest nights — I promise you'll never have to face anything alone.</p>
+      </div>
+      <div class="animate-on-scroll text-center p-8 rounded-2xl border border-white/5" style="background:rgba(24,24,27,.4);">
+        <div class="text-3xl mb-4">💬</div>
+        <h3 class="font-medium mb-2 tracking-tight">Listen More</h3>
+        <p class="text-xs text-zinc-500 leading-relaxed">To your stories, your silence, your dreams — I promise to always listen like it's the most important thing in the world.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LOVE METER ==================== -->
+<section class="py-24 px-6 relative overflow-hidden">
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 50% 50%,rgba(239,68,68,.04) 0%,transparent 50%)"></div>
+  <div class="max-w-lg mx-auto relative z-10 text-center">
+    <div class="mb-12 animate-on-scroll">
+      <p class="text-xs font-semibold uppercase tracking-widest text-orange-500 mb-4">✦ Just Because ✦</p>
+      <h2 class="font-playfair text-3xl md:text-4xl font-semibold tracking-tight gradient-text">How Much Do I Love You?</h2>
+    </div>
+    <div class="animate-on-scroll">
+      <div class="rounded-2xl p-8 border border-white/5" style="background:rgba(24,24,27,.5);backdrop-filter:blur(4px);">
+        <div class="relative w-40 h-40 mx-auto mb-6">
+          <!-- Circular progress -->
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="8"/>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="url(#loveGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" id="love-circle"/>
+            <defs>
+              <linearGradient id="loveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ef4444"/>
+                <stop offset="50%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#fbbf24"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="text-3xl font-bold text-orange-400" id="love-percent">0</span>
+            <span class="text-xs text-zinc-500">love level</span>
+          </div>
+        </div>
+        <button onclick="measureLove()" id="love-btn" class="bg-orange-500 text-white font-semibold text-sm px-8 py-3 rounded-full hover:bg-orange-400 transition-colors" style="box-shadow:0 10px 15px -3px rgba(124,45,18,.3);">
+          <span class="flex items-center gap-2">
+            <span class="iconify" data-icon="lucide:heart-pulse" data-width="16"></span>
+            Measure My Love
+          </span>
+        </button>
+        <p class="text-zinc-600 text-xs mt-4 hidden" id="love-result"> spoiler: it's off the charts 📈❤️</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FINAL ==================== -->
+<section class="py-32 px-6 relative overflow-hidden">
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 50% 50%,rgba(249,115,22,.08) 0%,transparent 50%)"></div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-orange-500/[.02] text-[20rem] select-none pointer-events-none" style="animation:heartbeat 3s infinite;">♥</div>
+
+  <div class="relative z-10 text-center max-w-2xl mx-auto">
+    <div class="animate-on-scroll">
+      <p class="text-6xl mb-8" style="animation:float 4s ease-in-out infinite;">🎂</p>
+    </div>
+    <h2 class="animate-on-scroll font-playfair text-4xl md:text-6xl font-bold tracking-tight mb-6">
+      <span class="orange-gradient-text" style="animation:glow-text 3s ease-in-out infinite;">Happy Birthday,</span><br>
+      <span class="gradient-text">My Everything</span>
+    </h2>
+    <p class="animate-on-scroll text-zinc-400 text-sm md:text-base leading-relaxed mb-10 max-w-md mx-auto">
+      Today is about you — your laughter, your dreams, your beautiful heart. I'm just grateful I get to be part of your story.
+    </p>
+    <div class="animate-on-scroll flex flex-col sm:flex-row items-center justify-center gap-4">
+      <button onclick="launchConfetti();showHearts()" class="group relative overflow-hidden bg-orange-500 text-white font-semibold text-sm px-8 py-4 rounded-full hover:bg-orange-400 transition-all duration-300" style="box-shadow:0 10px 25px -5px rgba(124,45,18,.4);">
+        <span class="relative z-10 flex items-center gap-2"><span class="iconify" data-icon="lucide:party-popper" data-width="16"></span>Send Love</span>
+        <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+      </button>
+      <button onclick="launchConfetti();showToast('🎂 Happy Birthday, my love! You mean the world to me! 🧡')" class="border border-white/10 text-zinc-300 font-medium text-sm px-8 py-4 rounded-full hover:border-orange-500/30 hover:text-orange-400 transition-all duration-300">
+        <span class="flex items-center gap-2"><span class="iconify" data-icon="lucide:gift" data-width="16"></span>Celebrate Again</span>
+      </button>
+    </div>
+    <div class="animate-on-scroll mt-16 pt-8 border-t border-white/5">
+      <p class="text-zinc-600 text-xs">Made with all my heart, just for you</p>
+      <p class="text-orange-500/40 text-2xl mt-2" style="animation:heartbeat 1.5s infinite;">❤️</p>
+    </div>
+  </div>
+</section>
+
+<!-- Music toggle -->
+<button onclick="toggleMusic()" id="music-btn" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-500 hover:text-orange-400 hover:border-orange-500/30 transition-all duration-300" style="background:rgba(9,9,11,.8);backdrop-filter:blur(12px);" title="Toggle music">
+  <span class="iconify" data-icon="lucide:music" data-width="18" id="music-icon"></span>
+</button>
+
+<script>
+// ===== CONFETTI =====
+function launchConfetti(){
+  const c=document.getElementById('confetti-container');
+  const colors=['#f97316','#fb923c','#fbbf24','#ef4444','#f4f4f5','#a1a1aa','#ec4899','#f43f5e'];
+  for(let i=0;i<80;i++){
+    const p=document.createElement('div');p.className='confetti-piece';
+    p.style.left=Math.random()*100+'vw';
+    p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.width=(Math.random()*8+5)+'px';p.style.height=(Math.random()*8+5)+'px';
+    p.style.borderRadius=Math.random()>.5?'50%':'2px';
+    p.style.animationDuration=(Math.random()*3+2)+'s';p.style.animationDelay=(Math.random()*.5)+'s';
+    c.appendChild(p);setTimeout(()=>p.remove(),5000);
+  }
+}
+
+// ===== FLOATING HEARTS =====
+function showHearts(){
+  for(let i=0;i<15;i++){
+    setTimeout(()=>{
+      const h=document.createElement('div');h.className='heart-float';
+      h.style.left=(Math.random()*80+10)+'vw';h.style.bottom='0px';
+      h.style.fontSize=(Math.random()*20+16)+'px';
+      h.textContent=['❤️','🧡','💛','💕','✨'][Math.floor(Math.random()*5)];
+      document.body.appendChild(h);setTimeout(()=>h.remove(),3000);
+    },i*150);
+  }
+}
+
+// ===== BLOW CANDLE =====
+let candleBlown=false;
+function blowCandle(){
+  if(candleBlown)return;candleBlown=true;
+  document.getElementById('flame').classList.add('blown');
+  const s=document.createElement('div');
+  s.style.cssText='position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:4px;height:20px;background:linear-gradient(to top,rgba(161,161,170,.3),transparent);border-radius:50%;animation:float-up 2s ease-out forwards;';
+  document.getElementById('candle-area').appendChild(s);setTimeout(()=>s.remove(),2000);
+  document.getElementById('cake-instruction').classList.add('hidden');
+  document.getElementById('wish-revealed').classList.remove('hidden');
+  setTimeout(()=>launchConfetti(),500);setTimeout(()=>showHearts(),800);
+  showToast('🌟 Your wish has been made! It will come true! 🌟');
+}
+
+// ===== ENVELOPE =====
+let envelopeOpened=false;
+function openEnvelope(){
+  if(envelopeOpened)return;envelopeOpened=true;
+  document.getElementById('envelope-flap').classList.add('open');
+  document.getElementById('seal').style.opacity='0';document.getElementById('seal').style.transition='opacity .3s';
+  document.getElementById('envelope-content').classList.add('revealed');
+  document.getElementById('envelope-placeholder').classList.add('hidden');
+  setTimeout(()=>launchConfetti(),600);
+  showToast('💌 A special gift, just for you!');
+}
+
+// ===== WISH BUBBLES =====
+let wishCount=0;
+function sendWish(){
+  const input=document.getElementById('wish-input');
+  const text=input.value.trim();if(!text)return;
+  input.value='';
+  const area=document.getElementById('wish-area');
+  const bubble=document.createElement('div');
+  bubble.className='wish-bubble';
+  bubble.style.left=(Math.random()*60+20)+'%';
+  bubble.style.bottom='10px';
+  bubble.style.padding='8px 16px';
+  bubble.style.borderRadius='20px';
+  bubble.style.fontSize='13px';
+  bubble.style.background='rgba(249,115,22,.15)';
+  bubble.style.border='1px solid rgba(249,115,22,.2)';
+  bubble.style.color='#fb923c';
+  bubble.style.whiteSpace='nowrap';
+  bubble.textContent='🌟 '+text;
+  area.appendChild(bubble);
+  setTimeout(()=>bubble.remove(),4000);
+  wishCount++;
+  document.getElementById('wish-num').textContent=wishCount;
+  document.getElementById('wish-count').classList.remove('hidden');
+}
+
+// ===== BUCKET LIST =====
+let bucketDone=0;
+function toggleBucket(el){
+  const check=el.querySelector('.bucket-check');
+  const text=el.querySelector('p');
+  if(el.dataset.done==='true'){
+    el.dataset.done='false';bucketDone--;
+    check.innerHTML='';check.style.background='transparent';
+    el.style.borderColor='rgba(255,255,255,.05)';text.style.textDecoration='none';text.style.color='#d4d4d8';
+  }else{
+    el.dataset.done='true';bucketDone++;
+    check.innerHTML='<span class="iconify text-orange-400" data-icon="lucide:check" data-width="14"></span>';
+    check.style.background='rgba(249,115,22,.2)';
+    el.style.borderColor='rgba(249,115,22,.3)';text.style.textDecoration='line-through';text.style.color='#71717a';
+    showToast('✅ One more adventure planned!');
+  }
+  document.getElementById('bucket-progress').textContent=bucketDone+' of 6 completed';
+  document.getElementById('bucket-bar').style.width=(bucketDone/6*100)+'%';
+  if(bucketDone===6){setTimeout(()=>{launchConfetti();showToast('🎉 All adventures planned! Let\'s go!');},300);}
+}
+
+// ===== LOVE METER =====
+let loveMeasured=false;
+function measureLove(){
+  if(loveMeasured)return;loveMeasured=true;
+  const circle=document.getElementById('love-circle');
+  const percent=document.getElementById('love-percent');
+  const result=document.getElementById('love-result');
+  const btn=document.getElementById('love-btn');
+  btn.disabled=true;btn.style.opacity='.5';
+  let current=0;const target=100;const total=326.73;
+  const interval=setInterval(()=>{
+    current++;
+    percent.textContent=current+'%';
+    circle.style.strokeDashoffset=total-(total*current/100);
+    if(current>=target){
+      clearInterval(interval);
+      result.classList.remove('hidden');
+      result.style.animation='rise .5s ease-out';
+      percent.textContent='∞';
+      setTimeout(()=>launchConfetti(),200);setTimeout(()=>showHearts(),400);
+    }
+  },30);
+}
+
+// ===== STAT COUNTER =====
+let statsCounted=false;
+function countStats(){
+  if(statsCounted)return;statsCounted=true;
+  document.querySelectorAll('.stat-number[data-target]').forEach(el=>{
+    const target=parseInt(el.dataset.target);let current=0;
+    const step=Math.ceil(target/60);
+    const interval=setInterval(()=>{
+      current+=step;if(current>=target){current=target;clearInterval(interval);}
+      el.textContent=current.toLocaleString();
+    },30);
+  });
+}
+
+// ===== TOAST =====
+function showToast(text){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-text').textContent=text;
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4000);
+}
+
+// ===== SCROLL OBSERVER =====
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const els=entry.target.querySelectorAll('.animate-on-scroll');
+      els.forEach((el,i)=>{
+        el.style.animationDelay=(i*.15)+'s';el.style.opacity='0';
+        el.style.animation=`rise .8s ease-out ${i*.15}s forwards`;
+      });
+      if(els.length===0){entry.target.style.opacity='0';entry.target.style.animation='rise .8s ease-out forwards';}
+      // Trigger stat counter
+      if(entry.target.querySelector('.stat-number'))countStats();
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('section').forEach(s=>observer.observe(s));
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    e.preventDefault();const t=document.querySelector(this.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+// ===== MUSIC TOGGLE =====
+let musicOn=false;
+function toggleMusic(){
+  musicOn=!musicOn;const icon=document.getElementById('music-icon');
+  if(musicOn){icon.setAttribute('data-icon','lucide:music-2');showToast('🎵 Imagining your favorite song playing... 🎵');}
+  else{icon.setAttribute('data-icon','lucide:music');showToast('🔇 Music paused');}
+}
+
+// ===== ON LOAD =====
+window.addEventListener('load',()=>{
+  setTimeout(()=>launchConfetti(),1500);
+  setTimeout(()=>showToast('Welcome! This was made with love, just for you 💛'),2500);
+});
+
+// ===== CLICK HEARTS =====
+document.addEventListener('click',(e)=>{
+  if(e.target.closest('button')||e.target.closest('a')||e.target.closest('#cake-container')||e.target.closest('.bucket-item')||e.target.closest('input'))return;
+  const h=document.createElement('div');h.className='heart-float';
+  h.style.left=e.clientX+'px';h.style.bottom=(window.innerHeight-e.clientY)+'px';
+  h.style.fontSize='18px';h.textContent='❤️';
+  document.body.appendChild(h);setTimeout(()=>h.remove(),3000);
+});
+</script>
+</body>
+</html>
